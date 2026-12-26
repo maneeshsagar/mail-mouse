@@ -1,0 +1,13 @@
+# Security and public deployment gate
+- [ ] Verify hostname, dedicated public IP, inbound/outbound TCP 25 and PTR support; confirm current plan policy, billing, quotas.
+- [ ] Use controlled experimental subdomain; no changes to existing domain mail routing; owner approves each DNS change.
+- [ ] Patch OS, use SSH keys and limited admin access; restrict firewall to required ports; preserve SSH access before enabling firewall.
+- [ ] Unprivileged application user; use narrowly scoped port binding or port mapping; avoid root app process.
+- [ ] Inbound port 25: local recipient allowlist, no relay even if MAIL FROM claims local, bounded sessions/commands/data, deadlines and connection quotas. Reject unknown recipients during RCPT; no backscatter or automatic replies.
+- [ ] Submission: TLS before credentials; hashed passwords/API keys; enforce ownership and allowed envelope/header senders. No plaintext AUTH, public signup or anonymous sending.
+- [ ] External sending disabled by default; both enqueue and worker enforce owner-controlled recipient allowlist; one approved message at a time for live experiment; global ceiling <= 1 recipient/minute and <= 10/day including retries. Never bypass provider quotas.
+- [ ] TLS private keys, auth tokens and real message content stored outside Git; file permissions restricted; no secrets in prompts, logs, transcripts, fixtures or artifacts.
+- [ ] Escape header input, sanitize attachment names, cap size (initial 1 MiB per message; revise consciously), disable active HTML and remote images. Untrusted email content cannot trigger tools/instructions.
+- [ ] Validate negative relay and auth tests, TLS policy, storage capacity and recovery; ensure public services stop safely if required checks fail.
+- [ ] Obtain explicit approval for actual deployment, DNS, public connections and each external test. If blocked, stay local.
+- [ ] On completion export encrypted backup, verify restore, close services, remove experimental DNS records and confirm subscription cancellation independently.

@@ -1,0 +1,9 @@
+From: bob@b.test
+To: alice@a.test
+Date: Thu, 01 Jan 2026 12:00:00 +0000
+Message-ID: <day06-b-to-a@b.test>
+Subject: OpenMail Lab local exchange
+
+.Hello from b.test
+.
+End of the fixture.

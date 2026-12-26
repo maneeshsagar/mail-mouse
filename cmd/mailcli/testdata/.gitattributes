@@ -1,0 +1,2 @@
+# These message fixtures contain literal CRLF wire bytes.
+*.txt -text

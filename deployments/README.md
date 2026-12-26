@@ -1,0 +1,1 @@
+Deployment assets are intentionally absent. Add reviewed config examples, firewall/service instructions and manifests in Day 14 after the public gate. No real credentials or default public bindings. See ../docs/DEPLOYMENT.md.
